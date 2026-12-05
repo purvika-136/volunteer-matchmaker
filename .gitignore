@@ -1,0 +1,6 @@
+.secret_key
+users.json
+ngos.json
+applications.json
+attendance.json
+__pycache__/
