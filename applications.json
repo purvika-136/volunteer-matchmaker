@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "student_name": "Purvika R Nayaka",
+    "student_email": "npurvikar@gmail.com",
+    "ngo_id": 2,
+    "ngo_name": "Bright Futures Learning Hub",
+    "interests": [
+      "animal-care",
+      "mentoring"
+    ],
+    "skills": [
+      "teaching",
+      "communication"
+    ],
+    "event_date": "",
+    "status": "Accepted",
+    "submitted_at": "2026-12-05T15:44:13.968298+00:00"
+  },
+  {
+    "id": 2,
+    "student_name": "ramsika",
+    "student_email": "lala123rara098@gmail.com",
+    "ngo_id": 1,
+    "ngo_name": "Green Roots Initiative",
+    "interests": [
+      "tree-planting",
+      "music",
+      "environment"
+    ],
+    "skills": [
+      "sports",
+      "photography"
+    ],
+    "event_date": "",
+    "status": "Accepted",
+    "submitted_at": "2026-12-05T15:58:47.147972+00:00"
+  },
+  {
+    "id": 3,
+    "student_name": "ramsika",
+    "student_email": "lala123rara098@gmail.com",
+    "ngo_id": 4,
+    "ngo_name": "Code & Care Youth Collective",
+    "interests": [
+      "tree-planting",
+      "music",
+      "environment"
+    ],
+    "skills": [
+      "sports",
+      "photography"
+    ],
+    "event_date": "",
+    "status": "Accepted",
+    "submitted_at": "2026-12-05T15:58:59.759004+00:00"
+  },
+  {
+    "id": 4,
+    "student_name": "Purvika R Nayaka",
+    "student_email": "npurvikar@gmail.com",
+    "ngo_id": 7,
+    "ngo_name": "beauty",
+    "interests": [],
+    "skills": [],
+    "event_date": "",
+    "status": "Accepted",
+    "submitted_at": "2026-12-05T18:12:36.824636+00:00"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 6,
+    "name": "concert",
+    "location": "Hebbal",
+    "sdg_goal": "SDG 17",
+    "interests": [
+      "cleaning",
+      "guiding"
+    ],
+    "availability": [
+      "weekends"
+    ],
+    "skills": [
+      "comuncation",
+      "first-aid"
+    ],
+    "hours_per_week": 4,
+    "description": "volunteer goals",
+    "contact": "vail7567@gmail.com",
+    "phone": "987564321",
+    "verified": true
+  },
+  {
+    "id": 7,
+    "name": "beauty",
+    "location": "peenya",
+    "sdg_goal": "SDG 18",
+    "interests": [
+      "artist",
+      "makeup artist"
+    ],
+    "availability": [
+      "weekends",
+      "morning"
+    ],
+    "skills": [
+      "makeup",
+      "hairstyle"
+    ],
+    "hours_per_week": 1,
+    "description": "creativity, art",
+    "contact": "lily7567@gmail.com",
+    "phone": "9876543210",
+    "verified": true
+  }
+]

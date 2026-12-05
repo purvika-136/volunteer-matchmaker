@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer &amp; NGO Matchmaker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Volunteer &amp; NGO Matchmaker</h1>
+        <p class="subtitle">Connect student volunteers, skills, one-day events, and local NGOs.</p>
+      </div>
+      <div class="nav-actions">
+        <span id="session-badge" class="session-pill">Guest Mode</span>
+        <button type="button" id="switch-account-btn" class="btn secondary">Account / Role</button>
+        <button type="button" id="open-ngo-modal-btn" class="btn outline">+ Register NGO</button>
+        <button type="button" id="toggle-admin-btn" class="btn secondary">Admin Dashboard</button>
+      </div>
+    </div>
+
+    <!-- One-Day Calendar Strip on Top -->
+    <div class="container calendar-strip">
+      <div class="calendar-left">
+        <label for="one-day-date" class="cal-label">One-Day Participation Calendar:</label>
+        <input type="date" id="one-day-date" class="input-control inline-input" />
+        <span id="calendar-day-label" class="muted">Select a date to filter day opportunities</span>
+      </div>
+      <button type="button" id="clear-date-btn" class="btn small">Clear Date</button>
+    </div>
+  </header>
+
+  <!-- Gate / Auth Screen (Volunteer vs NGO Register & Login) -->
+  <section id="auth-gate" class="container gate-wrapper">
+    <div class="panel gate-card">
+      <h2>Choose How You Want to Continue</h2>
+      <p class="muted">Are you volunteering as a student, or registering/managing an NGO?</p>
+
+      <div class="role-choice-row">
+        <button type="button" class="role-btn active" data-role="volunteer" id="role-volunteer-btn">
+          I Am Volunteering
+        </button>
+        <button type="button" class="role-btn" data-role="ngo" id="role-ngo-btn">
+          I Am an NGO
+        </button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" id="tab-login">Login</button>
+        <button type="button" class="tab-btn" id="tab-register">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="register-name-group" class="hidden">
+          <label for="auth-name">Full Name (Letters Only)</label>
+          <input type="text" id="auth-name" placeholder="Ananya Sharma" />
+        </div>
+
+        <label for="auth-email">Email Address</label>
+        <input type="email" id="auth-email" required placeholder="you@example.org" />
+
+        <label for="auth-password">Password (min 6 chars)</label>
+        <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" />
+
+        <div class="actions">
+          <button type="submit" id="auth-submit-btn" class="btn primary full-width">Login</button>
+        </div>
+      </form>
+
+      <div class="gate-footer">
+        <p id="auth-status" class="status-msg"></p>
+        <button type="button" id="skip-auth-btn" class="link-btn">Continue directly to Matchmaker &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="workspace" class="container workspace">
+    <div class="main-grid">
+      <!-- Left: Search, Multi-Select, Location & Skills -->
+      <section class="panel" aria-label="Volunteer Preferences">
+        <h2>1. Find Your Match</h2>
+
+        <div class="group">
+          <label for="interest-search" class="group-label">Interests (Type &amp; Submit or Pick Chips)</label>
+          <div class="search-submit-row">
+            <input
+              type="text"
+              id="interest-search"
+              class="input-control"
+              placeholder="e.g. teaching, tree, music..."
+              maxlength="60"
+            />
+            <button type="button" id="interest-submit-btn" class="btn secondary">Search</button>
+          </div>
+          <p id="interest-feedback" class="feedback-note"></p>
+          <div class="chip-grid" id="interest-options">
+            <button type="button" class="chip" data-value="teaching">Teaching</button>
+            <button type="button" class="chip" data-value="tree-planting">Tree Planting</button>
+            <button type="button" class="chip" data-value="animal-care">Animal Care</button>
+            <button type="button" class="chip" data-value="environment">Environment</button>
+            <button type="button" class="chip" data-value="mentoring">Mentoring</button>
+            <button type="button" class="chip" data-value="music">Music</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="availability-search" class="group-label">Availability (Type Day/Slot &amp; Submit or Pick Chips)</label>
+          <div class="search-submit-row">
+            <input
+              type="text"
+              id="availability-search"
+              class="input-control"
+              placeholder="e.g. thursday, friday, weekends, remote..."
+              maxlength="60"
+            />
+            <button type="button" id="availability-submit-btn" class="btn secondary">Search</button>
+          </div>
+          <p id="availability-feedback" class="feedback-note"></p>
+          <div class="chip-grid" id="availability-options">
+            <button type="button" class="chip" data-value="weekends">Weekends</button>
+            <button type="button" class="chip" data-value="mornings">Mornings</button>
+            <button type="button" class="chip" data-value="weekdays-evening">Weekday Evenings</button>
+            <button type="button" class="chip" data-value="remote">Remote</button>
+            <button type="button" class="chip" data-value="thursday">Thursday</button>
+            <button type="button" class="chip" data-value="friday">Friday</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="location-input" class="group-label">Location (Type Area or City)</label>
+          <div class="search-submit-row">
+            <input
+              type="text"
+              id="location-input"
+              class="input-control"
+              placeholder="Type location e.g. Peenya, Malleshwaram, Remote..."
+              maxlength="80"
+            />
+            <button type="button" id="location-submit-btn" class="btn secondary">Apply</button>
+          </div>
+          <p id="location-feedback" class="feedback-note"></p>
+        </div>
+
+        <div class="group">
+          <label for="skill-search" class="group-label">Your Skill Set (For Skill Matching)</label>
+          <div class="search-submit-row">
+            <input
+              type="text"
+              id="skill-search"
+              class="input-control"
+              placeholder="e.g. photography, coding, first-aid..."
+              maxlength="60"
+            />
+            <button type="button" id="skill-submit-btn" class="btn secondary">Add Skill</button>
+          </div>
+          <div class="chip-grid" id="skill-options">
+            <button type="button" class="chip" data-value="photography">Photography</button>
+            <button type="button" class="chip" data-value="teaching">Teaching</button>
+            <button type="button" class="chip" data-value="coding">Coding</button>
+            <button type="button" class="chip" data-value="first-aid">First Aid</button>
+            <button type="button" class="chip" data-value="communication">Communication</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="max-hours" class="group-label">Max Weekly Hours: <strong id="hours-value">10 hrs</strong></label>
+          <input type="range" id="max-hours" min="1" max="20" value="10" class="range-control" />
+        </div>
+
+        <div class="actions">
+          <button type="button" id="find-matches-btn" class="btn primary">Find Matches</button>
+          <button type="button" id="reset-btn" class="btn secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Right: Matched NGOs -->
+      <section class="panel" aria-label="Matched NGOs">
+        <div class="results-header">
+          <h2>2. Matching Volunteer Groups</h2>
+          <span id="results-count" class="muted">Loading...</span>
+        </div>
+        <div id="ngo-results" class="cards-list"></div>
+      </section>
+    </div>
+
+    <!-- Section 3: Browse All Topics & Available Groups (Even Without Typing) -->
+    <section class="panel browse-section" aria-label="Browse All Topics">
+      <div class="results-header">
+        <div>
+          <h2>3. Browse All Topics &amp; Available Groups</h2>
+          <p class="muted">Scroll through every topic—including areas where no NGO is registered yet.</p>
+        </div>
+      </div>
+      <div id="topics-browse-list" class="topics-grid"></div>
+    </section>
+
+    <!-- Section 4: Admin Dashboard & Attendance Tracker -->
+    <section id="admin-section" class="panel admin-section" aria-label="Admin Dashboard">
+      <div class="results-header">
+        <div>
+          <h2>4. Admin Dashboard &amp; Volunteer Attendance</h2>
+          <p class="muted">Track registered NGOs, application statuses, and daily volunteer attendance.</p>
+        </div>
+        <button type="button" id="refresh-admin-btn" class="btn secondary">Refresh Stats</button>
+      </div>
+
+      <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+      <h3 class="sub-heading">Registered NGOs &amp; Volunteer Counts</h3>
+      <div id="admin-ngo-table-wrap" class="table-wrap"></div>
+
+      <h3 class="sub-heading">Applications &amp; Daily Attendance</h3>
+      <div class="attendance-toolbar">
+        <label for="attendance-date">Attendance Date:</label>
+        <input type="date" id="attendance-date" class="input-control inline-input" />
+      </div>
+      <div id="admin-apps-table-wrap" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Explore Full NGO Details -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-box modal-wide">
+      <button type="button" id="close-detail-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+      <h2 id="detail-title"></h2>
+      <p id="detail-meta" class="muted"></p>
+      <p id="detail-description" class="ngo-desc"></p>
+      <div id="detail-extra" class="detail-box"></div>
+      <div class="actions">
+        <button type="button" id="detail-apply-btn" class="btn primary">Express Interest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Volunteer Express Interest -->
+  <div id="apply-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
+    <div class="modal-box">
+      <button type="button" id="close-apply-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+      <h2 id="apply-modal-title">Express Volunteer Interest</h2>
+      <p id="apply-ngo-subtitle" class="muted"></p>
+
+      <form id="apply-form">
+        <input type="hidden" id="apply-ngo-id" />
+
+        <label for="student-name">Full Name (Letters Only)</label>
+        <input type="text" id="student-name" required placeholder="Ananya Sharma" />
+
+        <label for="student-email">Student Email</label>
+        <input type="email" id="student-email" required placeholder="ananya@college.edu" />
+
+        <button type="submit" class="btn primary full-width">Submit Interest</button>
+      </form>
+      <p id="apply-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <!-- Modal: Register Your NGO -->
+  <div id="ngo-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ngo-modal-title">
+    <div class="modal-box modal-wide">
+      <button type="button" id="close-ngo-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+      <h2 id="ngo-modal-title">Register Your NGO</h2>
+      <p class="muted">Add your organization, phone contact, skills needed, and verify your email.</p>
+
+      <form id="ngo-form">
+        <div class="row-2">
+          <div>
+            <label for="ngo-name">NGO Name</label>
+            <input type="text" id="ngo-name" required maxlength="100" placeholder="Care & Grow Foundation" />
+          </div>
+          <div>
+            <label for="ngo-location">Location / Area</label>
+            <input type="text" id="ngo-location" required maxlength="100" placeholder="Peenya or Remote" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="ngo-phone">Contact Phone Number</label>
+            <input type="text" id="ngo-phone" required placeholder="+91 98450 00000" />
+          </div>
+          <div>
+            <label for="ngo-sdg">Primary SDG / Focus</label>
+            <input type="text" id="ngo-sdg" maxlength="30" value="SDG 17" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="ngo-hours">Hours / Week Needed</label>
+            <input type="number" id="ngo-hours" min="1" max="40" value="4" required />
+          </div>
+          <div>
+            <label for="ngo-skills-text">Skills Needed (comma-separated)</label>
+            <input type="text" id="ngo-skills-text" placeholder="photography, teaching, first-aid" />
+          </div>
+        </div>
+
+        <label>Interests Needed</label>
+        <div class="chip-grid small-gap" id="ngo-interest-chips">
+          <button type="button" class="chip" data-value="teaching">Teaching</button>
+          <button type="button" class="chip" data-value="tree-planting">Tree Planting</button>
+          <button type="button" class="chip" data-value="animal-care">Animal Care</button>
+          <button type="button" class="chip" data-value="environment">Environment</button>
+          <button type="button" class="chip" data-value="mentoring">Mentoring</button>
+          <button type="button" class="chip" data-value="music">Music</button>
+        </div>
+
+        <label>Availability Needed</label>
+        <div class="chip-grid small-gap" id="ngo-availability-chips">
+          <button type="button" class="chip" data-value="weekends">Weekends</button>
+          <button type="button" class="chip" data-value="mornings">Mornings</button>
+          <button type="button" class="chip" data-value="weekdays-evening">Weekday Evenings</button>
+          <button type="button" class="chip" data-value="remote">Remote</button>
+          <button type="button" class="chip" data-value="thursday">Thursday</button>
+          <button type="button" class="chip" data-value="friday">Friday</button>
+        </div>
+
+        <label for="ngo-description">Full Description</label>
+        <input
+          type="text"
+          id="ngo-description"
+          required
+          minlength="10"
+          maxlength="500"
+          placeholder="Describe volunteer roles, activities, and goals..."
+        />
+
+        <label for="ngo-contact">NGO Contact Email</label>
+        <div class="verify-row">
+          <input type="email" id="ngo-contact" required placeholder="contact@yourngo.org" />
+          <button type="button" id="send-code-btn" class="btn secondary">Send Code</button>
+        </div>
+        <p id="code-hint" class="muted small-text"></p>
+
+        <label for="ngo-verify-code">6-Digit Verification Code</label>
+        <input
+          type="text"
+          id="ngo-verify-code"
+          required
+          maxlength="6"
+          pattern="[0-9]{6}"
+          placeholder="Enter 6-digit code"
+        />
+
+        <button type="submit" class="btn primary full-width">Verify &amp; List NGO</button>
+      </form>
+      <p id="ngo-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='gate.js') }}"></script>
+</body>
+</html>

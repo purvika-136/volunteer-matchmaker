@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "role": "volunteer",
+    "full_name": "Purvika R Nayaka",
+    "email": "npurvikar@gmail.com",
+    "password_hash": "f3a4610893d5fa2e$f0cbddae424124802a5dd0deee765b4c474f896739b5eb05f11f44c33497a4eb",
+    "created_at": "2026-12-05T15:42:22.683928+00:00"
+  },
+  {
+    "id": 2,
+    "role": "ngo",
+    "full_name": "Purvika R Nayaka",
+    "email": "mbmilm75@gmail.com",
+    "password_hash": "2bd933e40795f475$5a6c76e3ab64afa379062d68e9b1fe7ae83df81413838024495fc543043c47d2",
+    "created_at": "2026-12-05T15:46:47.922461+00:00"
+  },
+  {
+    "id": 3,
+    "role": "volunteer",
+    "full_name": "ramsika",
+    "email": "lala123rara098@gmail.com",
+    "password_hash": "9700dd089aa222f6$ce86cd1b6d295f8ed98d50ed3f5e54a0b952cc710f7344330a928401790a3572",
+    "created_at": "2026-12-05T15:57:02.023820+00:00"
+  },
+  {
+    "id": 4,
+    "role": "ngo",
+    "full_name": "ramasika",
+    "email": "lala12a098@gmail.com",
+    "password_hash": "48bd6c55e1aa9106$81760844ab16defc60d6a5c26ae2259e867133db8c20396aa4d96092c5e465b2",
+    "created_at": "2026-12-05T15:59:22.281059+00:00"
+  },
+  {
+    "id": 5,
+    "role": "ngo",
+    "full_name": "Purvika R Nayaka",
+    "email": "vail7567@gmail.com",
+    "password_hash": "744e71c20ad657ce$df0a07129ceef071eca64cea679a0c0f6ccf9b1f6fa826ebef8132267f4032dd",
+    "ngo_proof": "https://80G/gamhskd",
+    "created_at": "2026-12-05T17:59:10.065543+00:00"
+  },
+  {
+    "id": 6,
+    "role": "ngo",
+    "full_name": "lily",
+    "email": "lily7567@gmail.com",
+    "password_hash": "ac4efdbb354debb0$30ffab565b2aec862c8d958519bd970a13dcdfff68e410504e0b3c0844ce3540",
+    "ngo_proof": "https//wasnjdhcuhdc/",
+    "created_at": "2026-12-05T18:10:54.206405+00:00"
+  }
+]

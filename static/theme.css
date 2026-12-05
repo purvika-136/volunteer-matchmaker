@@ -1,0 +1,70 @@
+/* Loaded AFTER style.css: overrides colours and turns the auth gate into a popup */
+:root{--accent:#7c3aed;--accent-hover:#5b21b6;--accent-soft:#ede9fe;--pink:#db2777;--teal:#0d9488;--amber:#f59e0b;--sky:#0ea5e9}
+body{background:linear-gradient(160deg,#eef2ff 0%,#fdf2f8 50%,#ecfeff 100%) fixed;min-height:100vh}
+body:has(#auth-gate:not(.hidden)){overflow:hidden}
+
+/* header */
+.topbar{background:linear-gradient(90deg,#4c1d95,#7c3aed 55%,#db2777);color:#fff;border:0;box-shadow:0 6px 24px rgba(76,29,149,.25)}
+.topbar .subtitle,.topbar .cal-label,.topbar .muted{color:#ede9fe}
+.topbar .calendar-strip{border-top-color:rgba(255,255,255,.25)}
+.topbar .session-pill{background:var(--amber);color:#1f1300}
+.topbar .btn.secondary,.topbar .btn.small{background:rgba(255,255,255,.18);color:#fff}
+.topbar .btn.outline{border-color:#fff;color:#fff}
+.topbar .btn:hover{background:rgba(255,255,255,.3)}
+
+/* panels */
+.panel{box-shadow:0 8px 26px rgba(76,29,149,.08);border-top:5px solid var(--accent)}
+.main-grid .panel:nth-child(2){border-top-color:var(--teal)}
+.browse-section{border-top-color:var(--pink)}
+.admin-section{border-top-color:var(--amber)}
+.panel h2{color:#3b0764}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--pink));border:0}
+.btn.primary:hover{filter:brightness(1.08);background:linear-gradient(90deg,var(--accent),var(--pink))}
+.chip:hover{background:var(--accent-soft)}
+.chip.selected{background:linear-gradient(90deg,var(--accent),var(--pink));border-color:transparent}
+.score-pill{background:linear-gradient(90deg,#10b981,#0d9488);color:#fff}
+.ngo-card{border-left:5px solid var(--teal);background:#fff}
+.ngo-card:nth-child(3n+2){border-left-color:var(--pink)}
+.ngo-card:nth-child(3n){border-left-color:var(--amber)}
+.sdg-tag{background:#fef3c7;color:#92400e}
+.tag:nth-child(4n+1){background:#ede9fe;color:#5b21b6}
+.tag:nth-child(4n+2){background:#ccfbf1;color:#115e59}
+.tag:nth-child(4n+3){background:#fce7f3;color:#9d174d}
+.tag:nth-child(4n){background:#e0f2fe;color:#075985}
+.topic-card{border-top:4px solid var(--accent);background:#fff}
+.topic-card:nth-child(2n){border-top-color:var(--teal)}
+.topic-card:nth-child(3n){border-top-color:var(--pink)}
+.kpi-card{background:#fff;border-left:5px solid var(--accent)}
+.kpi-card:nth-child(2){border-left-color:var(--teal)}.kpi-card:nth-child(3){border-left-color:#10b981}
+.kpi-card:nth-child(4){border-left-color:var(--amber)}.kpi-card:nth-child(5){border-left-color:var(--pink)}
+th{background:var(--accent-soft);color:#3b0764}
+.tab-btn.active,.role-btn.active{background:linear-gradient(90deg,var(--accent),var(--pink));border-color:transparent;color:#fff}
+
+/* gate: full-screen popup shown before the website */
+#auth-gate{position:fixed;inset:0;z-index:100;max-width:none;margin:0;padding:20px;overflow:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  background:linear-gradient(135deg,rgba(76,29,149,.96),rgba(124,58,237,.94) 50%,rgba(219,39,119,.92))}
+#auth-gate.hidden{display:none}
+#auth-gate .gate-card{width:100%;box-shadow:0 30px 70px rgba(15,5,60,.45);border-top:0;border-radius:20px}
+.gate-brand{text-align:center;color:#fff;margin:auto 0 16px}
+#auth-gate .gate-card{margin:0 auto auto;max-width:480px}
+.gate-brand h1{font-size:1.9rem}
+.gate-brand p{color:#fde68a;font-weight:600}
+#skip-auth-btn{background:#fef3c7;color:#92400e;border-radius:8px;padding:10px;text-align:center;width:100%}
+#skip-auth-btn:hover{background:#fde68a}
+
+#admin-lock{display:none;text-align:center;padding:26px;background:#fffbeb;border:1px dashed var(--amber);border-radius:12px}
+#admin-lock p{margin-bottom:14px;color:#92400e}
+#admin-lock .btn{width:auto}
+.admin-section.locked > :not(#admin-lock){display:none}
+.admin-section.locked #admin-lock{display:block}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:10px 18px;border-radius:10px;z-index:200;font-weight:600}
+
+/* status badges, NGO sign-up block, history */
+.status-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.8rem}
+.status-badge.pending{background:#fef3c7;color:#92400e}
+.status-badge.accepted{background:#d1fae5;color:#065f46}
+.status-badge.rejected{background:#fee2e2;color:#991b1b}
+#ngo-extra{margin-top:10px;padding:12px;background:#faf5ff;border:1px dashed var(--accent);border-radius:10px}
+#ngo-extra.hidden,#history-section.hidden{display:none}
